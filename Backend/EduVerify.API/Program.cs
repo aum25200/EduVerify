@@ -41,10 +41,8 @@ builder.Services.AddControllers();
 
 // 4. Register application services
 builder.Services.AddScoped<JwtTokenService>();
-
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<AuditLogService>();
-
 builder.Services.AddScoped<AnomalyDetectionService>();
 builder.Services.AddScoped<StudentImportService>();
 
@@ -96,7 +94,8 @@ builder.Services.AddCors(options =>
         policy
             .WithOrigins(
                 "http://localhost:49936",
-                "http://127.0.0.1:49936"
+                "http://127.0.0.1:49936",
+                "https://edu-verify-two.vercel.app"
             )
             .AllowAnyHeader()
             .AllowAnyMethod();
