@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
@@ -245,7 +245,7 @@ public partial class _20261231194736_InitialPostgres : Migration
             constraints: table =>
             {
                 table.PrimaryKey("PK_AcademicRecords", x => x.Id);
-                table.CheckConstraint("CK_AcademicRecords_CGPA", "[CGPA] >= 0 AND [CGPA] <= 10");
+                table.CheckConstraint("CK_AcademicRecords_CGPA", "\"CGPA\" >= 0 AND \"CGPA\" <= 10");
                 table.ForeignKey(
                     name: "FK_AcademicRecords_Students_StudentId",
                     column: x => x.StudentId,
@@ -407,14 +407,14 @@ public partial class _20261231194736_InitialPostgres : Migration
             table: "Students",
             column: "ApaarId",
             unique: true,
-            filter: "[ApaarId] IS NOT NULL");
+            filter: "\"ApaarId\" IS NOT NULL");
 
         migrationBuilder.CreateIndex(
             name: "IX_Students_IdentityUserId",
             table: "Students",
             column: "IdentityUserId",
             unique: true,
-            filter: "[IdentityUserId] IS NOT NULL");
+            filter: "\"IdentityUserId\" IS NOT NULL");
 
         migrationBuilder.CreateIndex(
             name: "IX_Students_InstitutionId",
@@ -484,3 +484,4 @@ public partial class _20261231194736_InitialPostgres : Migration
             name: "Institutions");
     }
 }
+
