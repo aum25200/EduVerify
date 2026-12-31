@@ -1,0 +1,623 @@
+
+<div class="dashboard-wrapper" *ngIf="!isLoading && !errorMessage">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" [class.sidebar-open]="isSidebarOpen">
+
+    <div class="sidebar-header">
+      <div class="brand-logo">E</div>
+      <div class="brand-info">
+        <h2>EduVerify</h2>
+        <span>Academic Verification</span>
+      </div>
+      <button type="button" class="sidebar-close" (click)="closeSidebar()">×</button>
+    </div>
+
+    <div class="sidebar-profile">
+      <div class="sidebar-avatar">{{ user?.fullName?.charAt(0) || 'S' }}</div>
+      <div class="sidebar-profile-info">
+        <strong>{{ user?.fullName || 'Student' }}</strong>
+        <span>Student Account</span>
+      </div>
+    </div>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar-nav">
+
+      <a class="nav-link active"
+         href="#dashboard"
+         (click)="navigateToSection($event, 'dashboard')">
+        <span class="nav-icon">⌂</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+
+      <a class="nav-link"
+         href="#academic-records"
+         (click)="navigateToSection($event, 'academic-records')">
+        <span class="nav-icon">▤</span>
+        <span class="nav-label">Academic Records</span>
+      </a>
+
+      <a class="nav-link"
+         href="#credentials"
+         (click)="navigateToSection($event, 'credentials')">
+        <span class="nav-icon">▣</span>
+        <span class="nav-label">Credentials</span>
+      </a>
+
+      <a class="nav-link"
+         href="#consent"
+         (click)="navigateToSection($event, 'consent')">
+        <span class="nav-icon">◈</span>
+        <span class="nav-label">Consent Requests</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-help">
+      <strong>Need assistance?</strong>
+      <p>Contact your institution for academic record support.</p>
+    </div>
+
+    <button type="button" class="logout-button" (click)="logout()">
+      <span>↪</span> Sign Out
+    </button>
+
+  </aside>
+
+  <div class="sidebar-overlay"
+       *ngIf="isSidebarOpen"
+       (click)="closeSidebar()">
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="dashboard">
+
+    <header class="topbar">
+
+      <div class="topbar-left">
+        <button type="button" class="menu-toggle" (click)="toggleSidebar()">☰</button>
+
+        <div class="breadcrumb-content">
+          <span>Workspace</span>
+          <strong>Student Dashboard</strong>
+        </div>
+      </div>
+
+      <div class="account-status">
+        <span class="status-dot"></span>
+        Account Active
+        <div class="topbar-avatar">
+          {{ user?.fullName?.charAt(0) || 'S' }}
+        </div>
+      </div>
+
+    </header>
+
+    <!-- WELCOME -->
+    <section class="welcome-section">
+
+      <div class="welcome-content">
+        <span class="welcome-eyebrow">STUDENT PORTAL</span>
+        <h1>Welcome back, {{ user?.fullName || 'Student' }}!</h1>
+        <p>Your academic identity and credentials, all in one secure place.</p>
+      </div>
+
+      <div class="welcome-decoration">
+        <div class="welcome-icon">✦</div>
+      </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon blue">▤</div>
+        <div class="stat-info">
+          <span>Academic Records</span>
+          <h2>{{ academicRecords.length }}</h2>
+          <small>Total records</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <div class="stat-info">
+          <span>Verified Records</span>
+          <h2>{{ verifiedRecordsCount }}</h2>
+          <small>Successfully verified</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">◷</div>
+        <div class="stat-info">
+          <span>Pending Records</span>
+          <h2>{{ pendingRecordsCount }}</h2>
+          <small>Awaiting verification</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon purple">◈</div>
+        <div class="stat-info">
+          <span>Pending Consent</span>
+          <h2>{{ pendingConsentCount }}</h2>
+          <small>Access requests</small>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- PROFILE -->
+    <section class="content-panel">
+
+      <div class="profile-panel">
+
+        <div class="panel-heading">
+          <div>
+            <span class="panel-eyebrow">ACCOUNT INFORMATION</span>
+            <h2>My Profile</h2>
+          </div>
+          <span class="active-badge">Active</span>
+        </div>
+
+        <div class="profile-details">
+          <div class="profile-large-avatar">
+            {{ user?.fullName?.charAt(0) || 'S' }}
+          </div>
+
+          <div>
+            <h3>{{ user?.fullName || 'Student' }}</h3>
+            <p class="profile-email">{{ user?.email }}</p>
+          </div>
+        </div>
+
+        <div class="profile-info-list">
+
+          <div class="profile-info-row">
+            <span>Student Code</span>
+            <strong>{{ user?.studentCode || 'Not available' }}</strong>
+          </div>
+
+          <div class="profile-info-row">
+            <span>Account Role</span>
+            <strong>Student</strong>
+          </div>
+
+          <div class="profile-info-row">
+            <span>Account Status</span>
+            <strong class="verified-text">Active</strong>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="academic-panel">
+
+        <span class="panel-eyebrow">ACADEMIC OVERVIEW</span>
+        <h2>Your Academic Journey</h2>
+
+        <div class="academic-summary">
+          <div class="academic-summary-number">
+            {{ academicRecords.length }}
+          </div>
+
+          <div class="academic-summary-info">
+            <strong>Academic Records</strong>
+            <p>Records linked to your student identity.</p>
+          </div>
+        </div>
+
+        <div class="academic-summary">
+          <div class="academic-summary-number green-number">
+            {{ verifiedRecordsCount }}
+          </div>
+
+          <div class="academic-summary-info">
+            <strong>Verified Records</strong>
+            <p>Records successfully verified by your institution.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ACADEMIC RECORDS -->
+    <section class="academic-section" id="academic-records">
+
+      <div class="section-heading">
+        <div>
+          <span class="panel-eyebrow">ACADEMIC INFORMATION</span>
+          <h2>My Academic Records</h2>
+          <p>View your academic history and verification status.</p>
+        </div>
+
+        <span class="record-count">
+          {{ academicRecords.length }} Records
+        </span>
+      </div>
+
+      <div class="academic-loading" *ngIf="isAcademicLoading">
+        <div class="academic-spinner"></div>
+        Loading academic records...
+      </div>
+
+      <div class="academic-error" *ngIf="academicError">
+        {{ academicError }}
+      </div>
+
+      <div class="academic-records-grid" *ngIf="!isAcademicLoading">
+
+        <div class="academic-record-card" *ngFor="let record of academicRecords">
+
+          <div class="record-card-top">
+            <div class="record-icon">▤</div>
+
+            <span class="verification-badge"
+                  [class.verified]="record.isVerified">
+              {{ record.isVerified ? 'Verified' : 'Pending' }}
+            </span>
+          </div>
+
+          <div class="record-details">
+            <h3>{{ record.courseName }}</h3>
+            <p>Semester {{ record.semester }}</p>
+
+            <div class="record-detail">
+              <span>CGPA</span>
+              <strong>{{ record.cgpa }}</strong>
+            </div>
+
+            <div class="record-detail">
+              <span>Passing Year</span>
+              <strong>{{ record.passingYear }}</strong>
+            </div>
+          </div>
+
+          <div class="record-card-footer">
+            <span>Record #{{ record.id }}</span>
+            <span>EduVerify</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="academic-empty"
+           *ngIf="!isAcademicLoading && !academicError && academicRecords.length === 0">
+
+        <div class="empty-icon">▤</div>
+        <h3>No Academic Records Found</h3>
+        <p>Your academic records will appear here once added by your institution.</p>
+
+      </div>
+
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section class="academic-section credentials-section" id="credentials">
+
+      <div class="section-heading">
+        <div>
+          <span class="panel-eyebrow">DOCUMENT MANAGEMENT</span>
+          <h2>My Credentials</h2>
+          <p>View the credentials uploaded to your academic identity.</p>
+        </div>
+
+        <span class="record-count">
+          {{ credentials.length }} Credentials
+        </span>
+      </div>
+
+      <div class="academic-loading" *ngIf="isCredentialsLoading">
+        <div class="academic-spinner"></div>
+        Loading credentials...
+      </div>
+
+      <div class="academic-error" *ngIf="credentialsError">
+        {{ credentialsError }}
+      </div>
+
+      <div class="academic-records-grid"
+           *ngIf="!isCredentialsLoading && !credentialsError">
+
+        <div class="academic-record-card" *ngFor="let credential of credentials">
+
+          <div class="record-card-top">
+            <div class="record-icon">▣</div>
+
+            <span class="verification-badge"
+                  [class.verified]="credential.isVerified && !credential.isRevoked">
+
+              {{ credential.isRevoked
+                  ? 'Revoked'
+                  : credential.isVerified
+                    ? 'Verified'
+                    : 'Pending' }}
+
+            </span>
+          </div>
+
+          <div class="record-details">
+
+            <h3>
+              {{ credential.credentialNumber || 'Academic Credential' }}
+            </h3>
+
+            <p>Credential ID: {{ credential.id }}</p>
+
+            <div class="record-detail">
+              <span>Student ID</span>
+              <strong>{{ credential.studentId }}</strong>
+            </div>
+
+            <div class="record-detail">
+              <span>Verification</span>
+              <strong>
+                {{ credential.isVerified ? 'Verified' : 'Not verified' }}
+              </strong>
+            </div>
+
+            <div class="record-detail">
+              <span>Revocation</span>
+              <strong>
+                {{ credential.isRevoked ? 'Revoked' : 'Active' }}
+              </strong>
+            </div>
+
+          </div>
+
+          <button class="qr-view-button"
+                  type="button"
+                  (click)="openQrCode(credential)">
+            <span>▦</span>
+            View QR Code
+          </button>
+
+          <div class="record-card-footer">
+            <span>Secure Credential</span>
+            <span>EduVerify</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="academic-empty"
+           *ngIf="!isCredentialsLoading && !credentialsError && credentials.length === 0">
+
+        <div class="empty-icon">▣</div>
+        <h3>No Credentials Found</h3>
+        <p>Your institution has not uploaded any credentials yet.</p>
+
+      </div>
+
+    </section>
+
+    <!-- CONSENT MANAGEMENT -->
+    <section class="academic-section consent-section" id="consent">
+
+      <div class="section-heading">
+        <div>
+          <span class="panel-eyebrow">PRIVACY & ACCESS CONTROL</span>
+          <h2>Consent Management</h2>
+          <p>Control who can access your academic credentials.</p>
+        </div>
+
+        <span class="record-count">
+          {{ pendingConsentCount }} Pending Requests
+        </span>
+      </div>
+
+      <div class="academic-loading" *ngIf="isConsentLoading">
+        <div class="academic-spinner"></div>
+        Loading consent requests...
+      </div>
+
+      <div class="academic-error" *ngIf="consentError">
+        {{ consentError }}
+      </div>
+
+      <div class="consent-success" *ngIf="consentMessage">
+        ✓ {{ consentMessage }}
+      </div>
+
+      <div class="consent-list" *ngIf="!isConsentLoading && !consentError">
+
+        <div class="consent-card" *ngFor="let request of consentRequests">
+
+          <div class="consent-card-header">
+
+            <div class="consent-recruiter">
+              <div class="consent-avatar">R</div>
+
+              <div>
+                <h3>Recruiter Access Request</h3>
+                <p>Recruiter ID: {{ request.recruiterId }}</p>
+              </div>
+            </div>
+
+            <span class="consent-status"
+                  [class.status-approved]="request.status === 'Approved'"
+                  [class.status-rejected]="request.status === 'Rejected'"
+                  [class.status-pending]="request.status === 'Pending'">
+              {{ request.status }}
+            </span>
+
+          </div>
+
+          <div class="consent-purpose">
+            <span>REQUEST PURPOSE</span>
+            <p>{{ request.purpose }}</p>
+          </div>
+
+          <div class="consent-date">
+            <span>Requested:</span>
+            {{ request.requestedAt | date:'medium' }}
+          </div>
+
+          <div class="consent-actions" *ngIf="request.status === 'Pending'">
+
+            <button class="consent-approve"
+                    type="button"
+                    [disabled]="respondingRequestId === request.id"
+                    (click)="respondToConsent(request.id, 'Approved')">
+
+              {{ respondingRequestId === request.id
+                  ? 'Processing...'
+                  : '✓ Approve Access' }}
+
+            </button>
+
+            <button class="consent-reject"
+                    type="button"
+                    [disabled]="respondingRequestId === request.id"
+                    (click)="respondToConsent(request.id, 'Rejected')">
+              ✕ Reject
+            </button>
+
+          </div>
+
+          <div class="consent-expiry"
+               *ngIf="request.status === 'Approved' && request.expiresAt">
+            Access expires: {{ request.expiresAt | date:'mediumDate' }}
+          </div>
+
+          <div class="consent-completed" *ngIf="request.status !== 'Pending'">
+            This request has already been {{ request.status.toLowerCase() }}.
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="academic-empty"
+           *ngIf="!isConsentLoading && !consentError && consentRequests.length === 0">
+
+        <div class="empty-icon">◈</div>
+        <h3>No Consent Requests</h3>
+        <p>You currently have no recruiter access requests.</p>
+
+      </div>
+
+    </section>
+
+    <!-- SECURITY -->
+    <section class="verification-panel">
+
+      <div class="verification-content">
+        <div class="verification-icon">◇</div>
+
+        <div>
+          <span class="security-label">SECURITY & PRIVACY</span>
+          <h2>Your Academic Identity is Protected</h2>
+          <p>
+            EduVerify helps protect academic credentials through secure
+            verification and controlled access.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      <span>© 2026 EduVerify. Academic Identity & Credential Verification.</span>
+      <span>Secure Student Portal</span>
+    </footer>
+
+  </main>
+</div>
+
+<!-- QR CODE POPUP -->
+<div class="qr-modal-overlay"
+     *ngIf="isQrModalOpen"
+     (click)="closeQrCode()">
+
+  <div class="qr-modal" (click)="$event.stopPropagation()">
+
+    <button class="qr-modal-close"
+            type="button"
+            (click)="closeQrCode()">
+      ×
+    </button>
+
+    <div class="qr-modal-header">
+      <div class="qr-modal-icon">▦</div>
+      <span class="panel-eyebrow">DIGITAL CREDENTIAL</span>
+      <h2>Credential QR Code</h2>
+      <p>Scan this code to access public credential verification.</p>
+    </div>
+
+    <div class="qr-credential-info" *ngIf="selectedCredential">
+      <span>Credential Number</span>
+      <strong>{{ selectedCredential.credentialNumber }}</strong>
+      <small>Credential ID: {{ selectedCredential.id }}</small>
+    </div>
+
+    <div class="qr-image-container">
+
+      <div class="academic-loading" *ngIf="isQrLoading">
+        <div class="academic-spinner"></div>
+        Generating your QR code...
+      </div>
+
+      <div class="qr-error" *ngIf="qrError">
+        <span>!</span>
+        <p>{{ qrError }}</p>
+        <button type="button" (click)="openQrCode(selectedCredential)">
+          Try Again
+        </button>
+      </div>
+
+      <img *ngIf="qrCodeUrl && !isQrLoading"
+           [src]="qrCodeUrl"
+           alt="EduVerify credential QR code"
+           class="qr-generated-image" />
+
+    </div>
+
+    <div class="qr-modal-note" *ngIf="qrCodeUrl">
+      <span>✓</span>
+      Your QR code is ready to scan.
+    </div>
+
+    <button class="qr-verification-button"
+            type="button"
+            *ngIf="qrCodeUrl"
+            (click)="openPublicVerification()">
+      Open Public Verification
+      <span>↗</span>
+    </button>
+
+    <button class="qr-download-button"
+            type="button"
+            *ngIf="qrCodeUrl"
+            (click)="downloadQrCode()">
+      ↓ Download QR Code
+    </button>
+
+    <p class="qr-modal-footer">
+      Powered by EduVerify Secure Verification System
+    </p>
+
+  </div>
+</div>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" *ngIf="isLoading">
+  <div class="loading-logo">E</div>
+  <div class="academic-spinner"></div>
+  <h2>Loading your dashboard...</h2>
+  <p>Securing your academic workspace.</p>
+</div>
+
+<!-- ERROR SCREEN -->
+<div class="error-screen" *ngIf="!isLoading && errorMessage">
+  <div class="empty-icon">!</div>
+  <h2>Unable to Load Dashboard</h2>
+  <p>{{ errorMessage }}</p>
+  <button type="button" (click)="logout()">Return to Login</button>
+</div>

@@ -1,0 +1,133 @@
+
+<div class="login-page">
+
+  <div class="login-card">
+
+    <!-- BRAND -->
+    <div class="brand">
+      <div class="brand-icon">E</div>
+      <h1>EduVerify</h1>
+      <p>Academic Identity & Credential Verification</p>
+    </div>
+
+    <!-- WELCOME -->
+    <div class="welcome">
+      <h2>Welcome Back</h2>
+      <p>Sign in to access your EduVerify account.</p>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email address"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <p class="message" *ngIf="message">
+        {{ message }}
+      </p>
+
+      <!-- SUBMIT BUTTON -->
+      <button type="submit" [disabled]="isLoading">
+
+        {{ isLoading ? 'Signing In...' : 'Sign In' }}
+
+      </button>
+
+    </form>
+
+    <!-- REGISTER LINK -->
+    <div class="register-link">
+      <p>
+        Don't have an account?
+        <a routerLink="/register">Create Account</a>
+      </p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p>Secure Academic Credential Verification</p>
+      <span>© 2026 EduVerify</span>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ==============================
+     LOGIN SUCCESS POPUP
+================================ -->
+
+<div class="success-overlay" *ngIf="showSuccessPopup">
+
+  <div class="success-modal">
+
+    <!-- ANIMATED CHECKMARK -->
+    <div class="success-icon">
+
+      <svg viewBox="0 0 52 52">
+
+        <circle
+          class="success-circle"
+          cx="26"
+          cy="26"
+          r="24"
+        />
+
+        <path
+          class="success-check"
+          d="M14 27 L22 35 L39 17"
+        />
+
+      </svg>
+
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <h2>Login Successful!</h2>
+
+    <p>
+      Welcome to EduVerify! You have successfully signed in
+      to your account.
+    </p>
+
+    <!-- SUCCESS BADGE -->
+    <div class="success-badge">
+      <span>✓</span>
+      Account Verified
+    </div>
+
+    <!-- CONTINUE BUTTON -->
+    <button type="button" class="continue-button" (click)="continueToDashboard()">
+  Continue to Dashboard →
+</button>
+
+  </div>
+
+</div>

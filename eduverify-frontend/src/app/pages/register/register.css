@@ -1,0 +1,348 @@
+
+/* ===== REGISTER PAGE ===== */
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+  background: linear-gradient(135deg, #eaf0ff, #f5f7ff, #e8edff);
+  font-family: Arial, sans-serif;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 38px 40px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(35, 65, 130, 0.12);
+  animation: cardEntrance 0.5s ease;
+}
+
+/* BRAND */
+
+.brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #2457d6;
+  color: white;
+  border-radius: 13px;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.brand h1 {
+  margin: 0;
+  color: #172554;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.brand p {
+  color: #8490a5;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* WELCOME */
+
+.welcome {
+  margin-bottom: 24px;
+}
+
+.welcome h2 {
+  color: #172554;
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.welcome p {
+  color: #8490a5;
+  font-size: 14px;
+}
+
+/* FORM */
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 47px;
+  padding: 0 14px;
+  border: 1px solid #dce2ec;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #263247;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2457d6;
+  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.1);
+}
+
+.form-group input::placeholder {
+  color: #a7b0bf;
+}
+
+/* ERROR MESSAGE */
+
+.message {
+  margin: 12px 0;
+  padding: 11px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* REGISTER BUTTON */
+
+form > button {
+  width: 100%;
+  height: 49px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 9px;
+  background: #2457d6;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+form > button:hover:not(:disabled) {
+  background: #1944b5;
+  transform: translateY(-1px);
+}
+
+form > button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* LOGIN LINK */
+
+.login-link {
+  margin-top: 22px;
+  text-align: center;
+  color: #758197;
+  font-size: 13px;
+}
+
+.login-link a {
+  color: #2457d6;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f5;
+  text-align: center;
+}
+
+.footer p {
+  color: #8490a5;
+  font-size: 12px;
+}
+
+.footer span {
+  display: block;
+  margin-top: 8px;
+  color: #a7b0bf;
+  font-size: 11px;
+}
+
+/* ===== SUCCESS POPUP ===== */
+
+.success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.3s ease;
+}
+
+.success-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 30px;
+  border-radius: 22px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  animation: popupScale 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.success-modal h2 {
+  margin: 20px 0 10px;
+  color: #172554;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.success-modal p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ANIMATED CHECKMARK */
+
+.success-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto;
+}
+
+.success-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.success-circle {
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 2;
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: drawCircle 0.7s ease forwards;
+}
+
+.success-check {
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: drawCheck 0.4s 0.65s ease forwards;
+}
+
+/* SUCCESS BADGE */
+
+.success-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 15px 0 25px;
+  padding: 9px 16px;
+  border-radius: 30px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* CONTINUE BUTTON */
+
+.continue-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #2457d6;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.continue-button:hover {
+  background: #1944b5;
+  transform: translateY(-2px);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popupScale {
+  from {
+    opacity: 0;
+    transform: scale(0.75) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes drawCircle {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 28px 22px;
+  }
+
+  .success-modal {
+    padding: 32px 22px;
+  }
+
+  .success-modal h2 {
+    font-size: 22px;
+  }
+}

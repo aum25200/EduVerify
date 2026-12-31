@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="EduVerify.API/EduVerify.API.csproj" />
+  <Project Path="EduVerify.Application/EduVerify.Application.csproj" />
+  <Project Path="EduVerify.Domain/EduVerify.Domain.csproj" />
+  <Project Path="EduVerify.Infrastructure/EduVerify.Infrastructure.csproj" />
+</Solution>

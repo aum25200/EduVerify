@@ -1,0 +1,267 @@
+
+<div class="dashboard-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" [class.sidebar-open]="isSidebarOpen">
+
+    <div class="sidebar-header">
+      <div class="brand-logo">E</div>
+      <div class="brand-info">
+        <h2>EduVerify</h2>
+        <span>Recruiter Portal</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a
+        href="#overview"
+        (click)="navigateToSection($event, 'overview')">
+        <span>▦</span> Overview
+      </a>
+
+      <a
+        href="#request"
+        (click)="navigateToSection($event, 'request')">
+        <span>✉</span> Request Access
+      </a>
+
+      <a
+        href="#credentials"
+        (click)="navigateToSection($event, 'credentials')">
+        <span>▤</span> Credentials
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="avatar">R</div>
+        <div>
+          <strong>Recruiter</strong>
+          <small>Verified Portal User</small>
+        </div>
+      </div>
+
+      <button type="button" class="logout-btn" (click)="logout()">
+        ↪ Logout
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <button type="button" class="menu-btn" (click)="toggleSidebar()">☰</button>
+
+      <div>
+        <h1>Recruiter Dashboard</h1>
+        <p>Academic credential verification workspace</p>
+      </div>
+
+      <div class="topbar-badge">
+        <span class="status-dot"></span>
+        Secure Portal
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="welcome-section">
+      <div>
+        <span class="eyebrow">RECRUITER WORKSPACE</span>
+        <h2>Welcome to EduVerify</h2>
+        <p>
+          Request student consent and securely verify academic credentials.
+        </p>
+      </div>
+
+      <div class="welcome-icon">✓</div>
+    </section>
+
+    <!-- INFORMATION CARDS -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon blue">✉</div>
+        <div>
+          <span>Access Requests</span>
+          <h3>Consent Based</h3>
+          <small>Student permission required</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <div>
+          <span>Secure Verification</span>
+          <h3>Protected</h3>
+          <small>Authorized access only</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon purple">▤</div>
+        <div>
+          <span>Academic Records</span>
+          <h3>Live Access</h3>
+          <small>Available after approval</small>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- REQUEST ACCESS -->
+    <section id="request" class="content-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">STUDENT AUTHORIZATION</span>
+          <h2>Request Student Access</h2>
+          <p>Send a consent request before viewing academic credentials.</p>
+        </div>
+
+        <div class="heading-icon">✉</div>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Student ID</label>
+          <input
+            type="number"
+            [(ngModel)]="studentId"
+            placeholder="Enter student ID"
+            min="1">
+        </div>
+
+        <div class="form-group">
+          <label>Verification Purpose</label>
+          <input
+            type="text"
+            [(ngModel)]="purpose"
+            placeholder="Enter verification purpose">
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="primary-btn"
+        (click)="sendConsentRequest()"
+        [disabled]="isSendingRequest">
+
+        <span *ngIf="!isSendingRequest">Send Consent Request →</span>
+        <span *ngIf="isSendingRequest">Sending Request...</span>
+
+      </button>
+
+      <div class="message success-message" *ngIf="message">
+        ✓ {{ message }}
+      </div>
+
+      <div class="message error-message" *ngIf="errorMessage">
+        ⚠ {{ errorMessage }}
+      </div>
+
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section id="credentials" class="content-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ACADEMIC VERIFICATION</span>
+          <h2>Student Credentials</h2>
+          <p>View credentials only after the student approves your request.</p>
+        </div>
+
+        <div class="heading-icon">▤</div>
+      </div>
+
+      <div class="credential-search">
+
+        <input
+          type="number"
+          [(ngModel)]="studentId"
+          placeholder="Enter approved Student ID"
+          min="1">
+
+        <button
+          type="button"
+          class="secondary-btn"
+          (click)="loadStudentCredentials()"
+          [disabled]="isLoadingCredentials">
+
+          {{ isLoadingCredentials ? 'Loading...' : 'View Credentials →' }}
+
+        </button>
+
+      </div>
+
+      <div class="empty-state"
+           *ngIf="!credentials.length && !isLoadingCredentials">
+
+        <div class="empty-icon">▤</div>
+        <h3>No credentials loaded</h3>
+        <p>Enter a student ID to view authorized academic credentials.</p>
+
+      </div>
+
+      <div class="credential-grid" *ngIf="credentials.length">
+
+        <div class="credential-card"
+             *ngFor="let credential of credentials">
+
+          <div class="credential-top">
+            <span class="credential-icon">▤</span>
+
+            <span
+              class="credential-status"
+              [class.verified]="credential.isVerified && !credential.isRevoked"
+              [class.revoked]="credential.isRevoked">
+
+              {{
+                credential.isRevoked
+                  ? 'Revoked'
+                  : credential.isVerified
+                    ? 'Verified'
+                    : 'Pending'
+              }}
+
+            </span>
+          </div>
+
+          <h3>{{ credential.credentialNumber }}</h3>
+
+          <p>Credential ID: {{ credential.id }}</p>
+          <p>Student ID: {{ credential.studentId }}</p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SECURITY NOTICE -->
+    <section class="security-notice">
+      <div class="security-icon">♙</div>
+
+      <div>
+        <h3>Privacy and Security</h3>
+        <p>
+          EduVerify protects student information through consent-based access.
+          Academic credentials are available only to authorized recruiters
+          after student approval.
+        </p>
+      </div>
+    </section>
+
+    <footer class="dashboard-footer">
+      © 2026 EduVerify · Academic Identity and Credential Verification
+    </footer>
+
+  </main>
+
+</div>
