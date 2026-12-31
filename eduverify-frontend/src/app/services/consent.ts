@@ -1,14 +1,14 @@
-﻿
-import { Injectable } from '@angular/core';
+﻿import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from './api.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ConsentService {
 
-  private apiUrl = '/api/consent-requests';
+  private apiUrl = `${API_BASE_URL}/consent-requests`;
 
   constructor(private http: HttpClient) {}
 
@@ -32,7 +32,6 @@ export class ConsentService {
     requestId: number,
     status: 'Approved' | 'Rejected'
   ): Observable<any> {
-
     return this.http.put<any>(
       `${this.apiUrl}/${requestId}/respond`,
       JSON.stringify(status),
@@ -40,4 +39,3 @@ export class ConsentService {
     );
   }
 }
-

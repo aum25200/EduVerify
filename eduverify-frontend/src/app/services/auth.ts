@@ -1,7 +1,7 @@
-﻿
-import { Injectable } from '@angular/core';
+﻿import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from './api.config';
 
 export interface RegisterRequest {
   fullName: string;
@@ -21,22 +21,16 @@ export interface LoginRequest {
 })
 export class AuthService {
 
-  private apiUrl = '/api/auth';
+  private apiUrl = `${API_BASE_URL}/auth`;
 
   constructor(private http: HttpClient) {}
 
   register(data: RegisterRequest): Observable<any> {
-    return this.http.post<any>(
-      `${this.apiUrl}/register`,
-      data
-    );
+    return this.http.post<any>(`${this.apiUrl}/register`, data);
   }
 
   login(data: LoginRequest): Observable<any> {
-    return this.http.post<any>(
-      `${this.apiUrl}/login`,
-      data
-    );
+    return this.http.post<any>(`${this.apiUrl}/login`, data);
   }
 
   getCurrentUser(): Observable<any> {
@@ -46,10 +40,6 @@ export class AuthService {
       Authorization: `Bearer ${token}`
     });
 
-    return this.http.get<any>(
-      `${this.apiUrl}/me`,
-      { headers }
-    );
+    return this.http.get<any>(`${this.apiUrl}/me`, { headers });
   }
 }
-

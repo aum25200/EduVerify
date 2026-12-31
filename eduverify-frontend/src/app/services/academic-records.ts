@@ -1,7 +1,7 @@
-﻿
-import { Injectable } from '@angular/core';
+﻿import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from './api.config';
 
 export interface AcademicRecord {
   id: number;
@@ -19,12 +19,11 @@ export interface AcademicRecord {
 })
 export class AcademicRecordsService {
 
-  private apiUrl = '/api/academicrecords';
+  private apiUrl = `${API_BASE_URL}/academicrecords`;
 
   constructor(private http: HttpClient) {}
 
   getStudentRecords(studentId: number): Observable<AcademicRecord[]> {
-
     const token = sessionStorage.getItem('token');
 
     const headers = new HttpHeaders({
@@ -37,4 +36,3 @@ export class AcademicRecordsService {
     );
   }
 }
-

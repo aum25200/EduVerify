@@ -1,17 +1,15 @@
 ﻿
 import { Injectable } from '@angular/core';
-import {
-  HttpClient,
-  HttpHeaders
-} from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from './api.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AdminService {
 
-  private apiUrl = '/api';
+  private apiUrl = API_BASE_URL;
 
   constructor(private http: HttpClient) {}
 
@@ -23,7 +21,6 @@ export class AdminService {
     });
   }
 
-  // Bulk student CSV import
   importStudents(file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
@@ -35,7 +32,6 @@ export class AdminService {
     );
   }
 
-  // Run anomaly detection
   detectAnomalies(): Observable<any> {
     return this.http.post<any>(
       `${this.apiUrl}/anomalies/detect`,
@@ -44,7 +40,6 @@ export class AdminService {
     );
   }
 
-  // Get all anomalies
   getAnomalies(): Observable<any> {
     return this.http.get<any>(
       `${this.apiUrl}/anomalies`,
@@ -52,7 +47,6 @@ export class AdminService {
     );
   }
 
-  // Get anomalies for a student
   getStudentAnomalies(studentId: number): Observable<any> {
     return this.http.get<any>(
       `${this.apiUrl}/anomalies/student/${studentId}`,
@@ -60,7 +54,6 @@ export class AdminService {
     );
   }
 
-  // Resolve anomaly
   resolveAnomaly(anomalyId: number): Observable<any> {
     return this.http.put<any>(
       `${this.apiUrl}/anomalies/${anomalyId}/resolve`,
@@ -69,7 +62,6 @@ export class AdminService {
     );
   }
 
-  // Get student credentials
   getStudentCredentials(studentId: number): Observable<any> {
     return this.http.get<any>(
       `${this.apiUrl}/credentials/student/${studentId}`,
@@ -77,7 +69,6 @@ export class AdminService {
     );
   }
 
-  // Upload credential PDF
   uploadCredential(
     studentId: number,
     credentialType: string,
@@ -85,7 +76,6 @@ export class AdminService {
     issuedAt: string,
     file: File
   ): Observable<any> {
-
     const formData = new FormData();
 
     formData.append('studentId', studentId.toString());
@@ -101,7 +91,6 @@ export class AdminService {
     );
   }
 
-  // Verify credential
   verifyCredential(credentialId: number): Observable<any> {
     return this.http.patch<any>(
       `${this.apiUrl}/credentials/${credentialId}/verify`,
@@ -110,7 +99,6 @@ export class AdminService {
     );
   }
 
-  // Revoke credential
   revokeCredential(credentialId: number): Observable<any> {
     return this.http.patch<any>(
       `${this.apiUrl}/credentials/${credentialId}/revoke`,
@@ -119,4 +107,3 @@ export class AdminService {
     );
   }
 }
-

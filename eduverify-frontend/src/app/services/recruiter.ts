@@ -1,18 +1,16 @@
-﻿
-import { Injectable } from '@angular/core';
+﻿import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from './api.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RecruiterService {
 
-  private consentApiUrl =
-    '/api/consent-requests';
+  private consentApiUrl = `${API_BASE_URL}/consent-requests`;
 
-  private credentialsApiUrl =
-    '/api/credentials';
+  private credentialsApiUrl = `${API_BASE_URL}/credentials`;
 
   constructor(private http: HttpClient) {}
 
@@ -39,13 +37,10 @@ export class RecruiterService {
     );
   }
 
-  getStudentCredentials(
-    studentId: number
-  ): Observable<any[]> {
+  getStudentCredentials(studentId: number): Observable<any[]> {
     return this.http.get<any[]>(
       `${this.credentialsApiUrl}/student/${studentId}`,
       { headers: this.getHeaders() }
     );
   }
 }
-
