@@ -15,9 +15,9 @@ using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Register SQL Server database
+// 1. Register Neon PostgreSQL database
 builder.Services.AddDbContext<EduVerifyDbContext>(options =>
-    options.UseSqlServer(
+    options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // 2. Register ASP.NET Core Identity
@@ -88,7 +88,7 @@ builder.Services
 // 6. Enable authorization
 builder.Services.AddAuthorization();
 
-// 7. Configure CORS for Angular frontend
+// 7. Configure CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular", policy =>
@@ -106,10 +106,9 @@ builder.Services.AddCors(options =>
 // 8. OpenAPI
 builder.Services.AddOpenApi();
 
-// Build application
 var app = builder.Build();
 
-// Automatically apply pending database migrations
+// Apply database migrations
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider
@@ -121,8 +120,7 @@ using (var scope = app.Services.CreateScope())
 // 9. Seed Identity roles
 using (var scope = app.Services.CreateScope())
 {
-    await IdentitySeeder.SeedRolesAsync(
-        scope.ServiceProvider);
+    await IdentitySeeder.SeedRolesAsync(scope.ServiceProvider);
 }
 
 // 10. Seed initial CollegeAdmin account
@@ -132,23 +130,16 @@ await AdminSeeder.SeedAsync(app.Services);
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-}
-
-if (app.Environment.IsDevelopment())
-{
     app.UseHttpsRedirection();
 }
 
-// CORS before authentication and authorization
 app.UseCors("AllowAngular");
 
 app.UseAuthentication();
 app.UseAuthorization();
 
-// 12. Map API controllers
 app.MapControllers();
 
-// 13. Existing test endpoint
 var summaries = new[]
 {
     "Freezing", "Bracing", "Chilly", "Cool", "Mild",
